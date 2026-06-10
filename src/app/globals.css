@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base:        #0F1117;
+  --bg-surface:     #161B27;
+  --bg-surface-2:   #1E2536;
+  --bg-border:      #2A3349;
+  --accent-purple:  #7C6AF7;
+  --accent-blue:    #4A90D9;
+  --accent-green:   #34C88A;
+  --accent-amber:   #F5A623;
+  --accent-red:     #E05C5C;
+  --text-primary:   #F0F2F8;
+  --text-secondary: #8B95B0;
+  --text-muted:     #4F5A72;
+  --gradient-brand: linear-gradient(135deg, #7C6AF7 0%, #4A90D9 50%, #34C88A 100%);
+  --gradient-card:  linear-gradient(145deg, #1E2536 0%, #161B27 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-inter, 'Inter', sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--bg-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* Clase utilitaria para números financieros */
+.font-financial {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Animación de entrada para KPI cards */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-card {
+  animation: fadeInUp 0.4s ease-out both;
+}
+.animate-card:nth-child(1) { animation-delay: 0ms; }
+.animate-card:nth-child(2) { animation-delay: 80ms; }
+.animate-card:nth-child(3) { animation-delay: 160ms; }
+.animate-card:nth-child(4) { animation-delay: 240ms; }
